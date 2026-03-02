@@ -14,7 +14,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
+  
 def make_serializable(obj):
     """Convierte Timestamp y otros objetos no-JSON a string"""
     if isinstance(obj, pd.Timestamp):
@@ -53,14 +53,15 @@ async def upload_excel(file: UploadFile = File(...)):
         )
 
         # Columnas que nos interesan
-        desired = [
-            "DNI o CNV", "Nombres", "Ape_Paterno", "Ape_Materno",
-            "Fec_Nac", "EESS_Nacimiento", "NomApellMadre", "DNIMadre",
-            "Celular", "Estado"
-        ]
-
-        available = [col for col in desired if col in df.columns]
-        df_filtered = df[available].copy()
+        # desired = [
+        #     "DNI o CNV", "Nombres", "Ape_Paterno", "Ape_Materno",
+        #     "Fec_Nac", "EESS_Nacimiento", "NomApellMadre", "DNIMadre",
+        #     "Celular", "Estado"
+        # ]
+                
+        # available = [col for col in desired if col in df.columns]
+        #df_filtered = df[available].copy()
+        df_filtered = df.copy()
 
         # Convertir Estado a entero si es posible
         if "Estado" in df_filtered.columns:
